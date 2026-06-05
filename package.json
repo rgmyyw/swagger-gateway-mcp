@@ -37,16 +37,16 @@
     "knife4j",
     "spring-cloud"
   ],
-  "author": "",
+  "author": "rgmyyw",
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/your-username/swagger-gateway-mcp.git"
+    "url": "https://github.com/rgmyyw/swagger-gateway-mcp.git"
   },
   "bugs": {
-    "url": "https://github.com/your-username/swagger-gateway-mcp/issues"
+    "url": "https://github.com/rgmyyw/swagger-gateway-mcp/issues"
   },
-  "homepage": "https://github.com/your-username/swagger-gateway-mcp#readme",
+  "homepage": "https://github.com/rgmyyw/swagger-gateway-mcp#readme",
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.12.1",
     "commander": "^13.1.0",
