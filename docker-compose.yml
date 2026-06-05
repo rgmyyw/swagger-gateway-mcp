@@ -1,0 +1,28 @@
+version: "3.8"
+services:
+  swagger-gateway-mcp:
+    build: .
+    image: swagger-gateway-mcp:latest
+    ports:
+      - "${SGM_PORT:-3000}:3000"
+    environment:
+      - SGM_GATEWAY_URL=${SGM_GATEWAY_URL}
+      - SGM_SPEC=${SGM_SPEC}
+      - SGM_AUTH_TYPE=${SGM_AUTH_TYPE:-none}
+      - SGM_AUTH_TOKEN=${SGM_AUTH_TOKEN}
+      - SGM_AUTH_HEADER=${SGM_AUTH_HEADER}
+      - SGM_USERNAME=${SGM_USERNAME}
+      - SGM_PASSWORD=${SGM_PASSWORD}
+      - SGM_OAUTH_TOKEN_URL=${SGM_OAUTH_TOKEN_URL}
+      - SGM_OAUTH_CLIENT_ID=${SGM_OAUTH_CLIENT_ID}
+      - SGM_OAUTH_CLIENT_SECRET=${SGM_OAUTH_CLIENT_SECRET}
+      - SGM_INCLUDE=${SGM_INCLUDE}
+      - SGM_EXCLUDE=${SGM_EXCLUDE}
+      - SGM_REFRESH_INTERVAL=${SGM_REFRESH_INTERVAL:-0}
+      - SGM_CUSTOM_HEADERS=${SGM_CUSTOM_HEADERS}
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "http://localhost:3000/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3

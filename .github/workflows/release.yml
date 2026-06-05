@@ -1,0 +1,79 @@
+name: Build & Release Binaries
+
+on:
+  push:
+    tags:
+      - "v*"
+
+jobs:
+  release:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      matrix:
+        include:
+          - os: macos-latest
+            target: darwin-arm64
+            arch: arm64
+          - os: macos-13
+            target: darwin-x64
+            arch: x64
+          - os: ubuntu-latest
+            target: linux-x64
+            arch: x64
+          - os: windows-latest
+            target: win-x64
+            arch: x64
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm ci
+      - run: npm run build
+
+      - name: Build single executable (macOS/Linux)
+        if: runner.os != 'Windows'
+        run: |
+          mkdir -p release
+          cp -r dist release/
+          cp package.json release/
+          cd release
+          npm ci --omit=dev
+          cd ..
+          tar -czf swagger-gateway-mcp-${{ matrix.target }}.tar.gz -C release .
+        shell: bash
+
+      - name: Build single executable (Windows)
+        if: runner.os == 'Windows'
+        run: |
+          mkdir release
+          xcopy dist release\dist\ /E /I
+          copy package.json release\
+          cd release
+          npm ci --omit=dev
+          cd ..
+          7z a swagger-gateway-mcp-${{ matrix.target }}.zip release/*
+        shell: cmd
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: swagger-gateway-mcp-${{ matrix.target }}
+          path: |
+            swagger-gateway-mcp-${{ matrix.target }}.tar.gz
+            swagger-gateway-mcp-${{ matrix.target }}.zip
+
+  create-release:
+    needs: release
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: artifacts
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: artifacts/**/*
+          generate_release_notes: true

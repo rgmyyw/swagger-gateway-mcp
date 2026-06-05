@@ -1,0 +1,12 @@
+{
+  "gatewayUrl": "http://your-gateway.local",
+  "auth": {
+    "type": "none"
+  },
+  "include": [],
+  "exclude": [],
+  "transport": "stdio",
+  "port": 3000,
+  "refreshInterval": 0,
+  "customHeaders": {}
+}
