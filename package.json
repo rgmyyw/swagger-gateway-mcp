@@ -7,8 +7,15 @@
   "bin": {
     "swagger-gateway-mcp": "dist/index.js"
   },
+  "files": [
+    "dist/**/*",
+    "README.md",
+    "LICENSE",
+    "config.example.json"
+  ],
   "scripts": {
     "build": "tsc",
+    "prepublishOnly": "npm run build",
     "start": "node dist/index.js",
     "dev": "node --import tsx src/index.ts",
     "clean": "rm -rf dist"
@@ -24,9 +31,22 @@
     "microservices",
     "ai",
     "claude",
-    "model-context-protocol"
+    "model-context-protocol",
+    "api",
+    "rest",
+    "knife4j",
+    "spring-cloud"
   ],
+  "author": "",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/your-username/swagger-gateway-mcp.git"
+  },
+  "bugs": {
+    "url": "https://github.com/your-username/swagger-gateway-mcp/issues"
+  },
+  "homepage": "https://github.com/your-username/swagger-gateway-mcp#readme",
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.12.1",
     "commander": "^13.1.0",
