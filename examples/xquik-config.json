@@ -1,0 +1,11 @@
+{
+  "spec": "https://xquik.com/openapi.json",
+  "auth": {
+    "type": "apikey",
+    "header": "x-api-key",
+    "token": "YOUR_XQUIK_API_KEY"
+  },
+  "transport": "stdio",
+  "refreshInterval": 0,
+  "customHeaders": {}
+}
